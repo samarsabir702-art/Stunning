@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Proposal of Forever</title>
+    <!-- Premium Elegant Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base Styling */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #0b0c10; /* Luxury Matte Black Background */
+            font-family: 'Montserrat', sans-serif;
+            color: #c5a880; /* Elegant Soft Gold Accent Text */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient Slow-Motion Background Atmosphere */
+        .ambient-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 80vw;
+            height: 80vh;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.03) 0%, rgba(0,0,0,0) 70%);
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Luxury Proposal Container */
+        .proposal-wrapper {
+            width: 100%;
+            max-width: 650px;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        /* Header Section */
+        .proposal-header {
+            margin-bottom: 50px;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        .proposal-header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            color: #d4af37; /* Metallic Gold */
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+
+        .proposal-header p {
+            font-size: 0.9rem;
+            color: #8f94a5;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        /* Statement Card */
+        .proposal-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(214, 175, 55, 0.15); /* Subtle Gold Border */
+            border-radius: 4px; /* Crisp modern sharp edges */
+            padding: 50px 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            margin-bottom: 40px;
+            animation: slideUp 1.2s ease-out;
+        }
+
+        .quote-icon {
+            color: #d4af37;
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            line-height: 1;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .proposal-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #e2e8f0;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            margin-bottom: 30px;
+        }
+
+        .proposal-question {
+            font-family: 'Cinzel', serif;
+            font-size: 1.35rem;
+            color: #d4af37;
+            letter-spacing: 2px;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        /* Clean Functional Interactive Buttons */
+        .action-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 14px 35px;
+            border: 1px solid #d4af37;
+            background: transparent;
+            color: #d4af37;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            border-radius: 2px;
+        }
+
+        .btn-yes:hover {
+            background: #d4af37;
+            color: #0b0c10;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* The Interactive "No" Button (Moves away cleanly when hovered) */
+        .btn-no {
+            border: 1px solid #4a5568;
+            color: #a0aec0;
+            position: relative;
+        }
+
+        /* Interactive Overlay Reveal Panels */
+        .response-panel {
+            max-height: 0;
+            overflow: hidden;
+            background: rgba(212, 175, 55, 0.03);
+            border-radius: 4px;
+            transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            margin-top: 30px;
+        }
+
+        .response-panel.reveal {
+            max-height: 300px;
+            padding: 35px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .response-panel h3 {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .response-panel p {
+            color: #e2e8f0;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .proposal-header h1 { font-size: 1.8rem; }
+            .proposal-card { padding: 35px 20px; }
+            .proposal-text { font-size: 1rem; }
+            .action-container { flex-direction: column; gap: 15px; }
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow"></div>
+
+    <div class="proposal-wrapper">
+        
+        <header class="proposal-header">
+            <p>A Request for Forever</p>
+            <h1>To the One Who Holds My Heart</h1>
+        </header>
+
+        <main class="proposal-card">
+            <div class="quote-icon">✦</div>
+            <p class="proposal-text">
+                Some paths are meant to be crossed, and some journeys are meant to be shared. From the moments that became memories to the conversations that built our connection, every step has led right here.
+            </p>
+            <p class="proposal-text">
+                I don’t just want to navigate the beautiful days with you; I want to build a shared future, side by side, writing the rest of our story together.
+            </p>
+            <h2 class="proposal-question">Will you step into this next chapter with me?</h2>
+            
+            <div class="action-container">
+                <button class="btn btn-yes" onclick="showResponse()">Yes, I Will</button>
+                <button class="btn btn-no" id="noBtn" onmouseover="evadeButton()">No</button>
+            </div>
+
+            <!-- Clean Modern Secret Panel Response -->
+            <div id="acceptedPanel" class="response-panel">
+                <h3>A Beautiful Beginning</h3>
+                <p>Thank you for choosing to walk this path with me. Your presence makes everything worthwhile, and I promise to appreciate every single moment of our journey ahead.</p>
+            </div>
+        </main>
+
+    </div>
+
+    <script>
+        // Smoothly reveal the success panel
+        function showResponse() {
+            const panel = document.getElementById('acceptedPanel');
+            panel.classList.add('reveal');
+            
+            // Disable buttons after selection
+            document.querySelector('.btn-yes').disabled = true;
+            document.getElementById('noBtn').style.display = 'none';
+        }
+
+        // Fun and elegant UX detail: The "No" button smoothly moves away if they try to hover it
+        function evadeButton() {
+            const btn = document.getElementById('noBtn');
+            // Generate random bounds within the viewport adjustments
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth - 40);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight - 40);
+            
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+    </script>
+</body>
+</html>
